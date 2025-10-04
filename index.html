@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tela de Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h2>Verificação de Usuário e Senha</h2>
+
+        <form id="loginForm">
+            <label for="usuario">Usuário:</label>
+            <input type="text" id="usuario" placeholder="Digite o usuário">
+
+            <label for="senha">Senha:</label>
+            <input type="password" id="senha" placeholder="Digite a senha">
+
+            <p id="mensagemErro"></p>
+
+            <button type="submit">Entrar</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            
+            event.preventDefault();
+
+            const usuarioCorreto = "Bruno";
+            const senhaCorreta = "Peres123";
+
+            const usuarioDigitado = document.getElementById('usuario').value;
+            const senhaDigitada = document.getElementById('senha').value;
+            
+            const mensagem = document.getElementById('mensagemErro');
+
+            if (usuarioDigitado === usuarioCorreto && senhaDigitada === senhaCorreta) {
+                mensagem.innerHTML = "Login Bem sucedido";
+                mensagem.style.color = "#28a745"; // Verde para sucesso
+            } else {
+                mensagem.innerHTML = "Usuário ou senha inválidos.";
+                mensagem.style.color = "#d93025"; // Vermelho para erro
+            }
+        });
+    </script>
+
+</body>
+</html>
